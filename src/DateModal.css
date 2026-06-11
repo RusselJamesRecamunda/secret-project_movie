@@ -1,0 +1,366 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(233, 77, 88, 0.15);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-box {
+  background: white;
+  border-radius: 24px;
+  padding: 36px 32px 32px;
+  width: min(480px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(233, 77, 88, 0.25);
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: 'Leckerli One', cursive;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.step-indicators {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fadadd;
+  transition: background 0.3s;
+}
+
+.step-dot.active {
+  background: #e94d58;
+}
+
+.modal-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-icon {
+  font-size: 2.5rem;
+}
+
+.modal-title {
+  font-size: 1.6rem;
+  color: #e94d58;
+  margin: 0;
+  text-align: center;
+}
+
+.modal-subtitle {
+  font-size: 0.85rem;
+  color: #999;
+  font-family: sans-serif;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.field-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 0.8rem;
+  color: #e94d58;
+  font-family: sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.field-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #fadadd;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: sans-serif;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field-group input:focus {
+  border-color: #e94d58;
+}
+
+/* Movie grid */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.movie-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.movie-card:hover {
+  transform: scale(1.03);
+}
+
+.movie-card.selected {
+  border-color: #e94d58;
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  padding: 20px 8px 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-title {
+  font-size: 0.7rem;
+  color: white;
+  line-height: 1.2;
+}
+
+.movie-genre {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.7);
+  font-family: sans-serif;
+}
+
+.movie-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #e94d58;
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-family: sans-serif;
+  font-weight: bold;
+}
+
+/* Buttons */
+.modal-btn {
+  position: static !important;
+  width: 100% !important;
+  height: 48px !important;
+  margin: 8px 0 0 !important;
+  border-radius: 30px !important;
+  font-size: 1.1rem !important;
+  background: #e94d58 !important;
+  color: white !important;
+  border: 2px solid #e94d58 !important;
+  cursor: pointer !important;
+  transition: opacity 0.2s, transform 0.1s !important;
+  font-family: 'Leckerli One', cursive !important;
+  box-shadow: 0 4px 14px rgba(233, 77, 88, 0.35) !important;
+}
+
+.modal-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.modal-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.modal-btn.secondary {
+  background: white !important;
+  color: #e94d58 !important;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.modal-actions .modal-btn {
+  flex: 1;
+}
+
+/* Summary */
+.summary-card {
+  display: flex;
+  gap: 16px;
+  background: #fff5f5;
+  border-radius: 16px;
+  padding: 16px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.summary-poster {
+  width: 90px;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.summary-movie {
+  font-size: 1.1rem;
+  color: #e94d58;
+  margin: 0;
+}
+
+.summary-genre {
+  font-size: 0.75rem;
+  color: #aaa;
+  font-family: sans-serif;
+}
+
+.summary-datetime {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: #555;
+  font-family: sans-serif;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* ── Tablet (600px–1023px) ── */
+@media (max-width: 1023px) {
+  .modal-box {
+    padding: 28px 24px 28px;
+    width: min(460px, 90vw);
+  }
+
+  .modal-title {
+    font-size: 1.4rem;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+}
+
+/* ── Mobile (max 599px) ── */
+@media (max-width: 599px) {
+  .modal-box {
+    padding: 24px 16px 24px;
+    width: 95vw;
+    max-height: 92vh;
+    border-radius: 18px;
+  }
+
+  .modal-icon {
+    font-size: 2rem;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .modal-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .step-indicators {
+    margin-bottom: 20px;
+  }
+
+  /* 2-column movie grid on mobile */
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .movie-title {
+    font-size: 0.65rem;
+  }
+
+  .movie-genre {
+    font-size: 0.55rem;
+  }
+
+  .movie-check {
+    width: 18px;
+    height: 18px;
+    font-size: 0.65rem;
+  }
+
+  .modal-btn {
+    height: 44px !important;
+    font-size: 1rem !important;
+  }
+
+  .summary-card {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .summary-poster {
+    width: 100px;
+  }
+
+  .summary-details {
+    align-items: center;
+  }
+
+  .summary-datetime {
+    justify-content: center;
+  }
+
+  .field-group input {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+  }
+}
